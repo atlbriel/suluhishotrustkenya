@@ -1,0 +1,624 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suluhisho Charity - Projects</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background-color: #414242;
+      color: #f0f0f0;
+    }
+    header {
+      background-color: #4CAF50;
+      text-align: center;
+      padding: 1em 0;
+      color: white;
+    }
+    nav {
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      padding: 10px 15px;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover,
+    nav a.active {
+      background-color: #4CAF50;
+    }
+
+    .project-nav {
+      background-color: #555;
+      padding: 10px 0;
+      text-align: center;
+      position: sticky;
+      top: 50px;
+      z-index: 9;
+    }
+    .project-nav a {
+      color: #f0f0f0;
+      text-decoration: none;
+      margin: 0 10px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      background-color: #666;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+    .project-nav a:hover {
+      background-color: #4CAF50;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    .project-item {
+      background: #3d3d3d;
+      margin-bottom: 40px;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .project-item h3 {
+      margin-top: 0;
+    }
+
+    .media-container {
+      margin: 15px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+    .media-container img, 
+    .media-container video {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+    }
+    .media-container img:hover, 
+    .media-container video:hover {
+      transform: scale(1.05);
+    }
+
+    .caption {
+      font-size: 1.1em;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+
+    #impact,
+    #voices,
+    #childrens-home,
+    #agricultural-program,
+    #fair-trade-crafts {
+      scroll-margin-top: 115px;
+    }
+
+    .impact-section,
+    .voices-section {
+      background: #3d3d3d;
+      margin-bottom: 40px;
+      padding: 30px 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .impact-section h2,
+    .voices-section h2 {
+      margin-top: 0;
+      color: #4CAF50;
+      font-size: 2em;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .impact-card {
+      background: #333;
+      padding: 25px 15px;
+      border-radius: 8px;
+      border: 1px solid #555;
+    }
+
+    .impact-number {
+      display: block;
+      color: #4CAF50;
+      font-size: 2.4em;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .impact-label {
+      font-size: 1.05em;
+      color: #f0f0f0;
+    }
+
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .voice-card {
+      background: #333;
+      padding: 22px;
+      border-radius: 8px;
+      border-left: 4px solid #4CAF50;
+    }
+
+    .voice-card blockquote {
+      margin: 0 0 12px;
+      line-height: 1.6;
+      font-style: italic;
+      color: #f0f0f0;
+    }
+
+    .voice-card cite {
+      color: #bdbdbd;
+      font-size: 0.9em;
+      font-style: normal;
+    }
+
+    .media-item {
+      min-width: 0;
+    }
+
+    .media-info {
+      margin: 8px 2px 0;
+      color: #d8d8d8;
+      font-size: 0.92em;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .media-info strong {
+      color: #fff;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 1em 0;
+      margin-top: 40px;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 100;
+      transition: background-color 0.3s ease;
+    }
+    #backToTop:hover {
+      background-color: #388E3C;
+    }
+
+    #lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+      display: none;
+    }
+    #lightbox-content img,
+    #lightbox-content video {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+
+    #lightbox {
+      overflow: auto;
+    }
+
+    #lightbox-content {
+      position: relative;
+      z-index: 9999;
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #lightbox-close {
+      z-index: 10002;
+      background: rgba(0,0,0,0.75);
+      border: 2px solid rgba(255,255,255,0.9);
+      width: 48px;
+      height: 48px;
+      line-height: 42px;
+      text-align: center;
+      border-radius: 50%;
+      top: 18px;
+      right: 22px;
+      box-sizing: border-box;
+    }
+
+    #lightbox-back {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      z-index: 10002;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.9);
+      padding: 9px 16px;
+      border-radius: 24px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #lightbox-back:hover,
+    #lightbox-close:hover {
+      background-color: #4CAF50;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+      z-index: 10000;
+      user-select: none;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5em;
+        padding: 0 10px;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav a {
+        margin: 5px 0;
+        width: 90%;
+        text-align: center;
+      }
+
+      .project-nav {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .project-nav a {
+        width: 90%;
+        margin: 5px auto;
+        text-align: center;
+        background-color: #666;
+      }
+
+      main {
+        padding: 0 10px;
+      }
+
+      .caption {
+        font-size: 1em;
+      }
+
+      .project-item {
+        padding: 15px;
+      }
+
+      .impact-section,
+      .voices-section {
+        padding: 22px 15px;
+      }
+
+      .impact-section h2,
+      .voices-section h2 {
+        font-size: 1.6em;
+      }
+
+      .impact-number {
+        font-size: 2em;
+      }
+
+      .media-container {
+        grid-template-columns: 1fr;
+      }
+
+      .media-container img,
+      .media-container video {
+        aspect-ratio: 4 / 3;
+      }
+
+      #backToTop {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 14px;
+        font-size: 18px;
+      }
+
+      #lightbox-content img,
+      #lightbox-content video {
+        max-width: 95vw;
+        max-height: 80vh;
+      }
+
+      #lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        line-height: 38px;
+      }
+
+      #lightbox-back {
+        top: 12px;
+        left: 12px;
+        padding: 8px 13px;
+        font-size: 14px;
+      }
+
+      #lightbox-content {
+        max-width: 96vw;
+        max-height: 78vh;
+        margin-top: 45px;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: space-around;
+      }
+
+      .media-container {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+
+      .caption {
+        font-size: 1.05em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Suluhisho Charity - Our Projects</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="projects.html" class="active">Projects</a>
+  <a href="volunteer.html">Volunteer</a>
+  <a href="index.html#donate">Donate</a>
+  <a href="index.html#contact">Contact Us</a>
+</nav>
+
+<div class="project-nav">
+  <a href="#impact">Our Impact</a>
+  <a href="#voices">Voices on the Ground</a>
+  <a href="#childrens-home">Children's Home</a>
+  <a href="#agricultural-program">Agricultural Program</a>
+  <a href="#fair-trade-crafts">Fair Trade Crafts</a>
+</div>
+
+<main>
+
+  <section class="impact-section" id="impact">
+    <h2>Our Impact</h2>
+    <p>Through our community-focused projects, Suluhisho Charity continues to support children and households while creating opportunities for a stronger future.</p>
+
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="impact-number">1,200+</span>
+        <span class="impact-label">Children Reached</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-number">200+</span>
+        <span class="impact-label">Households Reached</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="voices-section" id="voices">
+    <h2>Voices on the Ground</h2>
+    <p>Hear from members of the communities connected to our projects.</p>
+
+    <div class="voices-grid">
+      <div class="voice-card">
+        <blockquote>“The support has made a meaningful difference in our community and given families renewed hope.”</blockquote>
+        <cite>— Community beneficiary</cite>
+      </div>
+
+      <div class="voice-card">
+        <blockquote>“The project has helped us gain skills and see new opportunities for our families.”</blockquote>
+        <cite>— Local program participant</cite>
+      </div>
+
+      <div class="voice-card">
+        <blockquote>“We are grateful for the continued commitment to the children and households in our community.”</blockquote>
+        <cite>— Community member</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-item" id="childrens-home">
+    <h3>Children's Home</h3>
+    <div class="media-container">
+      <div class="media-item"><img src="children.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Community care:</strong> Children at the home during daily activities.</p></div>
+      <div class="media-item"><img src="child.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Children's home:</strong> A moment from the home community.</p></div>
+      <div class="media-item"><img src="child 1.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Daily life:</strong> Children sharing time together.</p></div>
+      <div class="media-item"><img src="child2.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Community:</strong> A glimpse into activities at the home.</p></div>
+      <div class="media-item"><img src="child 3.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Support:</strong> Creating a caring environment for children.</p></div>
+      <div class="media-item"><img src="child 7.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Learning & growth:</strong> Supporting children as they grow.</p></div>
+      <div class="media-item"><img src="child 8.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Together:</strong> Building positive community experiences.</p></div>
+      <div class="media-item"><img src="child 9.jpg" alt="Children at the home" loading="lazy" /><p class="media-info"><strong>Hope:</strong> Supporting a brighter future for every child.</p></div>
+    </div>
+    <p class="caption">
+      Our children's home supports orphaned and abandoned children, providing shelter, education, and hope for a better future.
+    </p>
+  </section>
+
+  <section class="project-item" id="agricultural-program">
+    <h3>Agricultural Program</h3>
+    <div class="media-container">
+      <div class="media-item"><video controls preload="metadata" muted>
+        <source src="farm.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video><p class="media-info"><strong>Agricultural activities:</strong> A look at community farming and food-production activities.</p></div>
+      <div class="media-item"><video controls preload="metadata" muted>
+        <source src="foodsecurity.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video><p class="media-info"><strong>Food security:</strong> Community efforts supporting sustainable food production.</p></div>
+    </div>
+    <p class="caption">
+      Sustainable agriculture projects empowering the local communities with skills, employment, and food security.
+    </p>
+  </section>
+
+  <section class="project-item" id="fair-trade-crafts">
+    <h3>Fair Trade Crafts</h3>
+    <div class="media-container">
+      <div class="media-item"><img src="art.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Artisan crafts:</strong> Handcrafted pieces created by local artisans.</p></div>
+      <div class="media-item"><img src="arty.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Local craftsmanship:</strong> A closer look at traditional creative work.</p></div>
+      <div class="media-item"><img src="art1.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Creative work:</strong> Crafts showcasing local skill and creativity.</p></div>
+      <div class="media-item"><img src="art2.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Artisan products:</strong> Handmade products prepared for wider markets.</p></div>
+      <div class="media-item"><img src="art3.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Craft & culture:</strong> Traditional-inspired work made by Kenyan artisans.</p></div>
+      <div class="media-item"><img src="art4.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Made by hand:</strong> A selection of locally crafted pieces.</p></div>
+      <div class="media-item"><img src="art5.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Artisan skills:</strong> Supporting skills, creativity, and livelihoods.</p></div>
+      <div class="media-item"><img src="art6.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Local enterprise:</strong> Crafts helping artisans reach new opportunities.</p></div>
+      <div class="media-item"><img src="art7.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Handmade:</strong> Unique pieces reflecting local creativity.</p></div>
+      <div class="media-item"><img src="art8.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Fair trade crafts:</strong> Promoting opportunities for local makers.</p></div>
+      <div class="media-item"><img src="art9.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Community craft:</strong> Showcasing the work of participating artisans.</p></div>
+      <div class="media-item"><img src="art 10.jpg" alt="Fair Trade crafts on display" loading="lazy" /><p class="media-info"><strong>Craft collection:</strong> A selection of handmade Kenyan crafts.</p></div>
+    </div>
+    <p class="caption">
+      Showcasing and promoting Kenyan artisans to access international markets and receive fair prices for their work.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Suluhisho Charity</p>
+</footer>
+
+<button id="backToTop" title="Back to top">&#8679;</button>
+
+<div id="lightbox">
+  <span id="lightbox-close">&times;</span>
+  <button id="lightbox-back" type="button">&#8592; Back</button>
+  <div id="lightbox-content"></div>
+</div>
+
+<script>
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    backToTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxContent = document.getElementById("lightbox-content");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxBack = document.getElementById("lightbox-back");
+
+  function closeLightbox() {
+    lightbox.style.display = "none";
+    lightboxContent.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".media-container img, .media-container video").forEach(media => {
+    media.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const clone = media.cloneNode(true);
+
+      if (clone.tagName.toLowerCase() === "video") {
+        clone.setAttribute("controls", true);
+        clone.currentTime = 0;
+        clone.muted = false;
+        clone.autoplay = true;
+      }
+
+      lightboxContent.innerHTML = "";
+      lightboxContent.appendChild(clone);
+      lightbox.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightboxBack.addEventListener("click", closeLightbox);
+
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeLightbox();
+    }
+  });
+
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+</script>
+
+</body>
+</html>

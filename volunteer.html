@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suluhisho Charity - Volunteer</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #414242;
+      color: #f0f0f0;
+      font-size: 1rem;
+    }
+
+    header {
+      background-color: #4CAF50;
+      text-align: center;
+      padding: 1em 0;
+      color: white;
+    }
+
+    nav {
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      padding: 10px 15px;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #4CAF50;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    .project-item {
+      background: #3d3d3d;
+      margin-bottom: 40px;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .media-container {
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    /* MEDIA CARD */
+
+    .media-card {
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .media-card a {
+      display: block;
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .media-card img:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    /* IMAGE CAPTION */
+
+    .media-caption {
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 0.95em;
+      line-height: 1.45;
+      color: #ddd;
+    }
+
+    .media-caption strong {
+      display: block;
+      color: #4CAF50;
+      font-size: 1em;
+      margin-bottom: 4px;
+    }
+
+    .caption {
+      font-size: 1.1em;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* VOLUNTEER FORM */
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      border: none;
+      background-color: #f8f8f8;
+      color: #000;
+      box-sizing: border-box;
+    }
+
+    form button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #388E3C;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 1em 0;
+      margin-top: 40px;
+    }
+
+    /* BACK TO TOP */
+
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 100;
+    }
+
+    #backToTop:hover {
+      background-color: #388E3C;
+    }
+
+    /* =========================
+       CUSTOM MEDIA VIEWER
+    ========================= */
+
+    #mediaViewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 70px 20px 30px;
+      box-sizing: border-box;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    #viewerContent {
+      max-width: 92vw;
+      max-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #viewerContent img {
+      max-width: 92vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+    }
+
+    #viewerCaption {
+      max-width: 800px;
+      text-align: center;
+      color: white;
+      margin-top: 15px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    #viewerBack {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #viewerBack:hover {
+      background-color: #388E3C;
+    }
+
+    #viewerClose {
+      position: absolute;
+      top: 12px;
+      right: 25px;
+      color: white;
+      font-size: 42px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #viewerClose:hover {
+      color: #4CAF50;
+    }
+
+    @media (max-width: 600px) {
+
+      .media-container {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav a {
+        margin: 5px 0;
+        width: 90%;
+        text-align: center;
+      }
+
+      main {
+        padding: 0 10px;
+      }
+
+      .media-caption {
+        font-size: 0.95em;
+      }
+
+      #viewerBack {
+        top: 15px;
+        left: 15px;
+        padding: 9px 13px;
+        font-size: 14px;
+      }
+
+      #viewerClose {
+        top: 15px;
+        right: 15px;
+        font-size: 36px;
+      }
+
+      #viewerContent img {
+        max-width: 95vw;
+        max-height: 70vh;
+      }
+
+      #viewerCaption {
+        font-size: 0.9rem;
+      }
+
+      #backToTop {
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Suluhisho Charity - Volunteer</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="projects.html">Projects</a>
+  <a href="volunteer.html" class="active">Volunteer</a>
+  <a href="index.html#donate">Donate</a>
+  <a href="index.html#contact">Contact Us</a>
+</nav>
+
+<main>
+
+  <section id="volunteer-section">
+
+    <h3>Volunteer Stories</h3>
+
+    <p class="caption">
+      Meet the incredible volunteers who dedicate their time and passion
+      to making a difference in our communities.
+    </p>
+
+    <div class="media-container">
+
+      <!-- 1 -->
+      <div class="media-card">
+        <a href="treessss.jpg"
+           class="media-link"
+           data-title="Volunteers planting trees for reforestation">
+          <img src="treessss.jpg"
+               alt="Volunteers planting trees"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Tree Planting</strong>
+          Volunteers contributing to environmental conservation through tree planting.
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="media-card">
+        <a href="community work.jpg"
+           class="media-link"
+           data-title="Community members and volunteers working together">
+          <img src="community work.jpg"
+               alt="Community work"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Community Work</strong>
+          Volunteers and community members working together to create positive change.
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="media-card">
+        <a href="kids with vol.jpg"
+           class="media-link"
+           data-title="Volunteers spending time with children">
+          <img src="kids with vol.jpg"
+               alt="Volunteers with children"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Volunteers with Children</strong>
+          Building meaningful connections with children through time, care, and support.
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="media-card">
+        <a href="voll10.jpg"
+           class="media-link"
+           data-title="Volunteers helping distribute supplies">
+          <img src="voll10.jpg"
+               alt="Volunteers distributing supplies"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Community Support</strong>
+          Volunteers supporting community activities and helping provide essential supplies.
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="media-card">
+        <a href="voll101.jpg"
+           class="media-link"
+           data-title="Volunteers working together">
+          <img src="voll101.jpg"
+               alt="Volunteers working together"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Working Together</strong>
+          Teamwork and shared commitment helping strengthen the community.
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="media-card">
+        <a href="voll11.jpg"
+           class="media-link"
+           data-title="Volunteers taking a break together">
+          <img src="voll11.jpg"
+               alt="Volunteers taking a break"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Volunteer Moments</strong>
+          Taking a moment to connect and recharge during a day of volunteering.
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="media-card">
+        <a href="voll12.jpg"
+           class="media-link"
+           data-title="Volunteers working together during a community activity">
+          <img src="voll12.jpg"
+               alt="Volunteer teamwork"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Teamwork in Action</strong>
+          Volunteers joining hands to support community activities.
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="media-card">
+        <a href="voll13.jpg"
+           class="media-link"
+           data-title="Volunteers sharing a joyful moment with the community">
+          <img src="voll13.jpg"
+               alt="Volunteers with community members"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Community Connections</strong>
+          Sharing positive moments and building stronger relationships within the community.
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="media-card">
+        <a href="voll1.jpg"
+           class="media-link"
+           data-title="Volunteer supporting children during activities">
+          <img src="voll1.jpg"
+               alt="Volunteer helping children"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Supporting Children</strong>
+          Volunteers contributing their time and skills to activities involving children.
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="media-card">
+        <a href="voll2.jpg"
+           class="media-link"
+           data-title="Volunteers working together during a project">
+          <img src="voll2.jpg"
+               alt="Volunteers working on a project"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Project Teamwork</strong>
+          Volunteers working together as part of a shared community effort.
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="media-card">
+        <a href="voll4.jpg"
+           class="media-link"
+           data-title="Volunteers working together on a community activity">
+          <img src="voll4.jpg"
+               alt="Volunteers during a community activity"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Community Participation</strong>
+          Volunteers contributing their energy and skills to community activities.
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="media-card">
+        <a href="voll3.jpg"
+           class="media-link"
+           data-title="Group effort supporting food production">
+          <img src="voll3.jpg"
+               alt="Group effort in food contribution"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Food Contribution</strong>
+          A group effort supporting community food-related activities.
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="media-card">
+        <a href="voll5.jpg"
+           class="media-link"
+           data-title="Volunteers together after a fulfilling day">
+          <img src="voll5.jpg"
+               alt="Volunteer group photo"
+               loading="lazy">
+        </a>
+
+        <div class="media-caption">
+          <strong>Volunteer Team</strong>
+          Coming together after a fulfilling day of volunteering and community service.
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- VOLUNTEER SIGNUP -->
+
+  <section id="volunteer-signup" style="margin-top: 60px;">
+
+    <h3>Join as a Volunteer</h3>
+
+    <p class="caption">
+      Fill out the form below if you'd like to volunteer with Suluhisho Charity.
+      We'd love to hear from you!
+    </p>
+
+    <form action="https://formspree.io/f/xrbkzpgk" method="POST">
+
+      <label for="name">Full Name:</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+      />
+
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+      />
+
+      <label for="phone">Phone Number:</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+      />
+
+      <label for="country">Country:</label>
+      <input
+        type="text"
+        id="country"
+        name="country"
+        required
+      />
+
+      <label for="message">Why do you want to volunteer?</label>
+
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        required
+      ></textarea>
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+  </section>
+
+</main>
+
+
+<footer>
+  <p>&copy; 2026 Suluhisho Charity</p>
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<button id="backToTop" title="Back to top">
+  &#8679;
+</button>
+
+
+<!-- MEDIA VIEWER -->
+
+<div id="mediaViewer" aria-hidden="true">
+
+  <button id="viewerBack" type="button">
+    ← Back to Gallery
+  </button>
+
+  <span
+    id="viewerClose"
+    role="button"
+    aria-label="Close media viewer"
+  >
+    &times;
+  </span>
+
+  <div id="viewerContent"></div>
+
+  <div id="viewerCaption"></div>
+
+</div>
+
+
+<script>
+
+  /* =========================
+     BACK TO TOP
+  ========================= */
+
+  const backToTopBtn =
+    document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+
+    backToTopBtn.style.display =
+      window.scrollY > 300 ? "block" : "none";
+
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  });
+
+
+  /* =========================
+     MEDIA VIEWER
+  ========================= */
+
+  const mediaViewer =
+    document.getElementById("mediaViewer");
+
+  const viewerContent =
+    document.getElementById("viewerContent");
+
+  const viewerCaption =
+    document.getElementById("viewerCaption");
+
+  const viewerBack =
+    document.getElementById("viewerBack");
+
+  const viewerClose =
+    document.getElementById("viewerClose");
+
+
+  function closeViewer() {
+
+    mediaViewer.style.display = "none";
+
+    mediaViewer.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    viewerContent.innerHTML = "";
+
+    viewerCaption.textContent = "";
+
+    document.body.style.overflow = "";
+
+  }
+
+
+  document
+    .querySelectorAll(".media-link")
+    .forEach(link => {
+
+      link.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        const image =
+          link.querySelector("img");
+
+        const largeImage =
+          document.createElement("img");
+
+        largeImage.src =
+          link.getAttribute("href");
+
+        largeImage.alt =
+          image.alt;
+
+        const title =
+          link.getAttribute("data-title");
+
+        viewerContent.innerHTML = "";
+
+        viewerContent.appendChild(
+          largeImage
+        );
+
+        viewerCaption.textContent =
+          title || image.alt;
+
+        mediaViewer.style.display =
+          "flex";
+
+        mediaViewer.setAttribute(
+          "aria-hidden",
+          "false"
+        );
+
+        document.body.style.overflow =
+          "hidden";
+
+      });
+
+    });
+
+
+  /* CLOSE BUTTON */
+
+  viewerClose.addEventListener(
+    "click",
+    closeViewer
+  );
+
+
+  /* BACK TO GALLERY */
+
+  viewerBack.addEventListener(
+    "click",
+    closeViewer
+  );
+
+
+  /* ESC KEY */
+
+  window.addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        event.key === "Escape" &&
+        mediaViewer.style.display === "flex"
+      ) {
+
+        closeViewer();
+
+      }
+
+    }
+  );
+
+
+  /* CLICK OUTSIDE IMAGE */
+
+  mediaViewer.addEventListener(
+    "click",
+    event => {
+
+      if (
+        event.target === mediaViewer
+      ) {
+
+        closeViewer();
+
+      }
+
+    }
+  );
+
+</script>
+
+</body>
+</html>
